@@ -1,53 +1,53 @@
 #include <stdio.h>
-#include <stdlib.h>
+#include <unistd.h> 
 #include <string.h>
 
 
-#define STB_IMAGE_IMPLEMENTATION
-#define OUTPUT_KANALER 4 // Vi sætter værdien til "4" fordi vi gerne vil have RGB + alpha per pixel, Dvs. antal elementer i arrayet er: Bredde * Højde * 4 
-#define BITS_PER_BYTE 8
+int main(int argc, char* argv[]) {
+    int opt;
+    int string_elementer;
+    int valg;
+    char* output_filnavn = NULL;
+    char* input_filnavn = NULL;
+    char* message = NULL;
 
+    while ((opt = getopt(argc, argv, "exi:o:m:h")) != -1) { // -e -x -h er "kontakter" -i -o -m kræver
+        if (opt == 'h') {
 
-
-
-
-
-
-
-void stego_embed(size_t antal_elementer_besked ,char* besked) {
-    //int antal_runder = antal_elementer_besked *
-    int tælleindeks = 0;
-    int bit_indeks = 0;
-    for (int i = 0; i < antal_elementer_besked; i++) {
-        
-        for (int bit = 0; bit < BITS_PER_BYTE; bit++) {
-            printf("bit%d, bit nr %d\n", bit, bit_indeks);
-            
-
-            printf("rød pixel%d\n", tælleindeks);
-            tælleindeks += 4; 
-            
         }
-        bit_indeks++;
-    
-               
+        switch (opt) {
+            case 'e':
+                printf("Mode: Embedding\n");
+                valg = 1;
+                break;
+            case 'x':
+                printf("Mode: Extraction\n");
+                valg = 0;
+                break;
+            case 'i':
+                printf("Input: %s\n", optarg);
+                input_filnavn = strdup(optarg);
+                break;
+            case 'o':
+                printf("Output %s\n", optarg);
+                output_filnavn = strdup(optarg);
+                break;
+            case 'm':
+                printf("Message %s\n", optarg);
+                message = strdup(optarg);
+                break;
+            case 'h':
+                printf("you choose the helpmenu\n");
+                break;
+            default:
+                printf("None of the provided arguments are valid use -h for help!\n");
+                return 1;               
+        }  
+        
+        
     
     }
 
-   
-}
-
-
-
-int main (void) {
-    
-    char besked[] = "Hello World";
-    size_t antal_elementer_besked = sizeof(besked) / sizeof(char);
-
-    stego_embed(antal_elementer_besked ,besked);
-
-
-
-
     return 0;
+
 }

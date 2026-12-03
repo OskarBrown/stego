@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h> 
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
@@ -42,7 +43,7 @@ int stego_extract(unsigned char* billede, char* besked_extract, int max_besked_l
     int tælleindeks_2 = 0;
     int resultat = 0;
     for (size_t i = 0; i < max_besked_laengde; i++) {
-    unsigned char tegn = 0;
+        unsigned char tegn = 0;
 
     // 1. Saml 8 bits fra billedet
         for (int bit = 0; bit < BITS_PER_BYTE; bit++) {
@@ -66,42 +67,80 @@ int stego_extract(unsigned char* billede, char* besked_extract, int max_besked_l
 
 
 
-int main(void) {
-    const char filnavn[] = "billede_test.png";
-    const char besked[] = "Hello World";
+int main(int argc, char* argv[]) {
+    int opt;
+    int valg; // 1 = embedding, ellers extraction
+    char* output_filnavn = NULL;
+    char* input_filnavn = NULL;
+    char* message = NULL;
     int bredde;
     int hoejde;
     int n;
 
-    int valg = 0; // 1 = embedding, ellers extraction
     unsigned char *billede = NULL;
 
+    while ((opt = getopt(argc, argv, "exi:o:m:h")) != -1) { // -e -x -h er "kontakter" -i -o -m kræver
+        if (opt == 'h') {
+
+        }
+        switch (opt) {
+            case 'e':
+                printf("Mode: Embedding\n");
+                valg = 1;
+                break;
+            case 'x':
+                printf("Mode: Extraction\n");
+                valg = 0;
+                break;
+            case 'i':
+                printf("Input: %s\n", optarg);
+                input_filnavn = strdup(optarg);
+                break;
+            case 'o':
+                printf("Output %s\n", optarg);
+                output_filnavn = strdup(optarg);
+                break;
+            case 'm':
+                printf("Message %s\n", optarg);
+                message = strdup(optarg);
+                break;
+            case 'h':
+                printf("you choose the helpmenu\n");
+                break;
+            default:
+                printf("None of the provided arguments are valid use -h for help!\n");
+                return 1;               
+        }
+    }
+
     if (valg == 1) {
-        billede = stbi_load(filnavn, &bredde, &hoejde, &n, OUTPUT_KANALER); // Udfylder parameterne i funktionen kræver (læses under usage i stb_image.h)
+        billede = stbi_load(input_filnavn, &bredde, &hoejde, &n, OUTPUT_KANALER); // Udfylder parameterne i funktionen kræver (læses under usage i stb_image.h)
 
         if (billede == NULL) {
             exit(EXIT_FAILURE);
         }
 
         size_t antal_elementer = bredde * hoejde * OUTPUT_KANALER;
-        size_t antal_elementer_besked = strlen(besked) + 1;
+        size_t antal_elementer_besked = strlen(message) + 1;
+
+        if (antal_elementer_besked > antal_elementer / OUTPUT_KANALER / BITS_PER_BYTE) {
+            printf("Message is too long for this image.\n");
+            exit(EXIT_FAILURE);
+        }
 
 
-
-        stego_embed(billede, antal_elementer, antal_elementer_besked ,besked);
+        stego_embed(billede, antal_elementer, antal_elementer_besked ,message);
         
-        int resultat = stbi_write_png("output.png", bredde, hoejde, OUTPUT_KANALER, billede, bredde * OUTPUT_KANALER);
+        int resultat = stbi_write_png(output_filnavn, bredde, hoejde, OUTPUT_KANALER, billede, bredde * OUTPUT_KANALER);
 
 
         if (resultat == 1) {
-            printf("Embedding lykkedes!");
+            printf("Embedding lykkedes!\n");
         } else {
-            printf("Embedding fejlede!");
+            printf("Embedding fejlede!\n");
         }
     } else {
-        billede = stbi_load("output.png", &bredde, &hoejde, &n, OUTPUT_KANALER);
-
-        
+        billede = stbi_load(input_filnavn, &bredde, &hoejde, &n, OUTPUT_KANALER);
 
         size_t antal_elementer = bredde * hoejde * OUTPUT_KANALER;
         size_t max_besked_laengde = (antal_elementer / 4) / 8; // maks er 1 bit pr pixel
@@ -116,8 +155,8 @@ int main(void) {
 
         if (resultat_extract == 1) {
             int besked_indeks = 0;
-            while (besked[besked_indeks] != '\0') {
-                printf("%c", besked[besked_indeks]);
+            while (besked_extract[besked_indeks] != '\0') {
+                printf("%c", besked_extract[besked_indeks]);
                 besked_indeks++;
             } 
             printf("\n");
