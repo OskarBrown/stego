@@ -7,8 +7,8 @@ Udleder de to nøgler AES og Seed, indeholder meget openssl boilerplate kode.
 */
 
 int udled_noegler(const unsigned char delt_hemmelighed[32], unsigned char aes_noegle[32], unsigned char pixel_seed[32]) {
-    const char *info[] = {"message-key", "pixel-seed"};
-    unsigned char *output[] = {aes_noegle, pixel_seed};
+    const char *info[] = {"message-key", "pixel-seed"}; // Array af pointere
+    unsigned char *output[] = {aes_noegle, pixel_seed}; // Array af pointere
 
     for (int i = 0; i < 2; i++) {
         EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_HKDF, NULL);
