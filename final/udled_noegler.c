@@ -1,6 +1,7 @@
-#include <openssl/hmac.h>
-#include <openssl/evp.h> 
 #include <string.h>
+#include <openssl/evp.h>
+#include <openssl/kdf.h>
+#include "udled_noegler.h"
 
 /*
 Udleder de to nøgler AES og Seed, indeholder meget openssl boilerplate kode.

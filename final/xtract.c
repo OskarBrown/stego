@@ -42,10 +42,10 @@ void embed(unsigned char* billede, const char* besked, int x, int y, int bredde,
 
 */
 
-void extract(unsigned char* billede, unsigned char* besked_extract, int byte_indeks, int x, int y, int bredde, int i, int bit) {
+void extract(unsigned char* billede, unsigned char* besked_extract, int x, int y, int bredde, int byte_indeks, int bit) {
 
     size_t pixel_indeks = y * bredde + x; // Regner pixels, indeks i det decoded billede
-    size_t pixel_indeks_kanal = (pixel_indeks * 4) + i % 3;
+    size_t pixel_indeks_kanal = (pixel_indeks * 4) + byte_indeks % 3;
 
     unsigned char aflæst_bit = billede[pixel_indeks_kanal] & 1; // tager sidste bit og skriver til aflæst_bit
     besked_extract[byte_indeks] |= (aflæst_bit << bit); 

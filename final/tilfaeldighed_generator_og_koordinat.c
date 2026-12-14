@@ -10,11 +10,11 @@ så vi sikre på at vi får præcist samme koordinatsæt med samme seed og inter
 
 void tilfaeldighed_generator_og_koordinat(
     int bredde, int hoejde, const unsigned char seed[],
-    unsigned char i, int *x, int *y)
+    uint64_t i, int *x, int *y)
 {
     unsigned char output[32] = {0};
 
-    HMAC(EVP_sha256(), seed, 32, &i, sizeof i, output, NULL); // laver en hmac hash med de supplerede værdier
+    HMAC(EVP_sha256(), seed, 32, (const unsigned char *)&i, sizeof i, output, NULL); // laver en hmac hash med de supplerede værdier
 
 
     uint32_t tal = ((uint32_t)output[0] << 24) // Tager de 4 færste bytes og bygger et 4bytes/32bit unsigned heltal med det 

@@ -1,0 +1,3 @@
+/Users/oskarbrownbroner/stego/final/build/CMakeFiles/stego.dir
+/Users/oskarbrownbroner/stego/final/build/CMakeFiles/edit_cache.dir
+/Users/oskarbrownbroner/stego/final/build/CMakeFiles/rebuild_cache.dir

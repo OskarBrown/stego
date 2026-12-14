@@ -130,7 +130,10 @@ int main(int argc, char* argv[]) {
     unsigned char pixel_seed[32];
 
     int udled_noegler_resultat = udled_noegler(delt_hemmelighed, aes_noegle, pixel_seed);
-    
+    if (udled_noegler_resultat == 0) {
+        printf("Calculating shared secret failed\n");
+        exit(EXIT_FAILURE);
+    }
     unsigned char* brugte = calloc(bredde * hoejde, sizeof(unsigned char));
     uint64_t taeller = 0;
     unsigned char tag[16];
@@ -185,8 +188,8 @@ int main(int argc, char* argv[]) {
                     bredde, hoejde, pixel_seed, taeller, &x, &y);
                 taeller++;
 
-            } while (pixel_tjek(x, y, bredde, hoejde, brugte));
-
+            } while (pixel_tjek(x, y, bredde, brugte));
+            printf("Embed: x = %d, y = %d\n", x, y);
             embed(billede, (const char*)payload, x, y, bredde, i / 8, i % 8);
         }
 
@@ -229,8 +232,8 @@ int main(int argc, char* argv[]) {
                     bredde, hoejde, pixel_seed, taeller, &x, &y);
                 taeller++;
 
-            } while (pixel_tjek(x, y, bredde, hoejde, brugte));
-
+            } while (pixel_tjek(x, y, bredde, brugte));
+            printf("extract headeren: x = %d, y = %d\n", x, y);
             extract(billede, besked_extract, x, y, bredde, i / 8, i % 8);
         }
 
@@ -256,8 +259,8 @@ int main(int argc, char* argv[]) {
                     bredde, hoejde, pixel_seed, taeller, &x, &y);
                 taeller++;
 
-            } while (pixel_tjek(x, y, bredde, hoejde, brugte));
-
+            } while (pixel_tjek(x, y, bredde, brugte));
+            printf("extract: x = %d, y = %d\n", x, y);
             extract(billede, besked_extract, x, y, bredde, i / 8, i % 8);
         }
 

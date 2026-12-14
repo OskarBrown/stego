@@ -47,8 +47,3 @@ void embed(unsigned char* billede, const char* besked, int x, int y, int bredde,
 }
 
 
-
-int main(void) {
-
-}
-
