@@ -1,9 +1,11 @@
 #include <openssl/evp.h>
 #include <openssl/pem.h>
 #include <stdio.h>
+
 /*
-Beregner den delte hemmelighed og returnerer den
+Beregner den delte hemmelighed og returnerer den delte hemmelighed
 */
+
 int beregn_delt_hemmelighed(EVP_PKEY *privat, EVP_PKEY *modpart_offentlig, unsigned char delte_hemmelighed[32]) {
     
     EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new(privat, NULL);

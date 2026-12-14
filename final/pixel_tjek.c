@@ -11,7 +11,7 @@ Funktionen returnerer "false" hvis position/indeks ikke er brugt
 
 bool pixel_tjek(int x, int y, int bredde, unsigned char* brugte) {
 
-    size_t pixel_indeks = y * bredde + x; // Regner pixel indeks pladsen
+    size_t pixel_indeks = y * bredde + x; // Regner pixels, indeks i det decoded billede
 
     if (brugte[pixel_indeks] == 0) {
         brugte[pixel_indeks] = 1;
