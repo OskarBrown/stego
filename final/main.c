@@ -100,8 +100,21 @@ int main(int argc, char* argv[]) {
                 fclose(secret);
                 break;
             case 'h':
-                printf("you choose the helpmenu\n");
-                break;
+                printf(
+                    "\n=== LSB Steganography Tool ===\n\n"
+                    "Operations:\n"
+                    "  -e    Embed message\n"
+                    "  -x    Extract message\n"
+                    "  -h    Display help\n\n"
+                    "Arguments:\n"
+                    "  -i    Input PNG image\n"
+                    "  -o    Output PNG image\n"
+                    "  -m    Text message\n"
+                    "  -p    Other user's public key (.pem)\n"
+                    "  -s    Your private key (.pem)\n\n"
+                );
+                return EXIT_SUCCESS;
+
             default:
                 printf("None of the provided arguments are valid use -h for help!\n");
                 return 1;               
@@ -201,9 +214,9 @@ int main(int argc, char* argv[]) {
         free(payload);
 
         if (resultat == 1) {
-            printf("Embedding lykkedes!\n");
+            printf("Embedding successful!\n");
         } else {
-            printf("Embedding fejlede!\n");
+            printf("Embedding failed!\n");
         }
     } else {
 
