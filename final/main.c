@@ -58,9 +58,6 @@ int main(int argc, char* argv[]) {
     unsigned char *billede = NULL;
 
     while ((opt = getopt(argc, argv, "exi:o:p:s:m:h")) != -1) { // -e -x -h er "kontakter" -i -o -m kræver
-        if (opt == 'h') {
-
-        }
         switch (opt) {
             case 'e':
                 printf("Mode: Embedding\n");
